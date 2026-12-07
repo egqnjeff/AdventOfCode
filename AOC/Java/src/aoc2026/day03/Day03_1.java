@@ -1,0 +1,69 @@
+package aoc2026.day03;
+
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+
+public class Day03_1 {
+    // private static String inputPath = "AOC/Java/resource/2026/Day03/test.txt";
+    private static String inputPath = "AOC/Java/resource/2026/Day03/input.txt";
+
+    public static void main(String[] args) throws Exception {
+        new Day03_1();
+    }
+
+    public Day03_1() {
+        try {
+            List<String> lines = Files.readAllLines(Paths.get(inputPath));
+            List<String> map = new ArrayList<String>();
+            for (String line : lines) {
+                if(line.startsWith(".") || line.startsWith("#")) {
+                    map.add(line);
+                } else { 
+                    // test has blank line separating maps
+                    // process completed map and start a new map
+                    countSquares(map);
+                    map = new ArrayList<String>();
+                }
+            }
+            countSquares(map);
+        } catch (IOException e) {
+			e.printStackTrace();
+		}
+    }
+
+    public int countSquares(List<String> map) {
+        int squares = 0;
+
+        char[][] charMap = new char[map.size()][];
+        for(int i = 0; i < map.size(); i++) {
+            charMap[i] = map.get(i).toCharArray();
+        }
+        // System.out.println(Arrays.deepToString(charMap));
+
+        for(int x = 0; x < charMap.length - 1; x++) {
+            for(int y = 0; y < charMap[x].length - 1; y++) {
+                for(int i = 1; 
+                    i < Math.min(charMap[x].length - y, charMap.length - x);
+                    i++)
+                {
+                    // System.out.println("Checking x=" + x + " y=" + y + " i=" + i);
+                    if(charMap[x][y] == '#' &&
+                        charMap[x][y+i] == '#' &&
+                        charMap[x+i][y] == '#' &&
+                        charMap[x+i][y+i] == '#')
+                    {
+                        // System.out.println("Counted x=" + x + " y=" + y + " i=" + i);
+                        squares++;
+                    }
+                }
+            }
+        }
+        System.out.println("Has " + squares);
+
+        return squares;
+    }
+}
